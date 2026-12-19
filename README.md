@@ -1,14 +1,41 @@
-# DevBoard — a small business dashboard with a publishing surface
+# DevBoard
 
-Sixteen pages in plain JavaScript: a read-only feed of six public sources, the
-owner's own lists, content, feed entries and team, a profile, favorites, the
-settings and a gated developer page. No framework, no bundler, and no build
-step needed to look at it.
+**A small-business dashboard and publishing surface, in plain JavaScript.**
 
-- **Open it**: double-click `public/index.html`, or `npm install && npm run build && npm run serve`.
-- **Languages**: English and French, switched on the settings page and remembered.
-- **Theme and accent**: light or dark, and one of five accents.
-- **Everything the owner creates** lives in `localStorage`, per account.
+DevBoard is a working dashboard for a small business: it reads a live feed from six public APIs, and it lets the owner keep their own lists, content, feed entries, team and profile. The account, the records and the preferences all live in the browser. Sixteen pages, English and French, light and dark themes, no framework and no bundler.
+
+![DevBoard dashboard](screenshots/01-dashboard.png)
+
+- **Open it**: double-click `public/index.html`, or run `npm install && npm run build && npm run serve` and open `http://localhost:5173`.
+- **Sign in**: create an account on `login.html` or `register.html`. There is no server, so the account is a salted SHA-256 hash in `localStorage`.
+- **Read the code**: [CODE-MAP.md](CODE-MAP.md) maps every file and every function to the line it is called from.
+- **Look around**: `screenshots/` holds 28 pictures of the pages.
+
+## Tech stack
+
+| Layer | What it is |
+|---|---|
+| Pages | Sixteen static HTML files, written from one template by `build_pages.py` |
+| Styles | SCSS in the 7-1 layout (`src/scss`), compiled with Dart Sass; Tailwind CSS v4 utilities compiled from `src/tailwind/input.css`. Both outputs are committed in `public/css` |
+| JavaScript | Plain modern JavaScript: classes, private fields, `??`. Classic scripts in IIFEs on one `window.DB` namespace, one class per page extending `BasePage`. No framework, no bundler, no transpiler |
+| Data | `fetch` against six public APIs, with an 8 second timeout per request and the last good answer cached; the owner's records in `localStorage` |
+| Interface | Hand-written components (table, modal, toast, picture picker, rating, view switch, pagination, star); icons from Material Icons, Font Awesome and Bootstrap Icons over CDN |
+| Languages | Two dictionaries (`public/js/i18n/en.js`, `fr.js`) behind one lookup layer |
+| Tests | `puppeteer-core` driving headless Chrome, with a hand-rolled check runner instead of a test framework |
+| Tooling | npm scripts for the two builds, four test suites, the screenshot set and the generated code map |
+
+## Screenshots
+
+| Feeds: six read-only sources, one tab each | Lists: six kinds of listing, one form |
+|---|---|
+| ![Feeds](screenshots/02-feeds.png) | ![Lists](screenshots/05-lists.png) |
+| **Content**: seven kinds, the same form underneath | **Team**: add, edit, suspend, remove |
+| ![Content](screenshots/08-content.png) | ![Team](screenshots/12-team.png) |
+
+Settings in the dark theme, and the same panel as a drawer on a phone:
+
+| ![Settings in the dark theme](screenshots/17-settings-dark.png) | <img src="screenshots/26-drawer-phone.png" width="290" alt="The navigation drawer on a phone"> |
+|---|---|
 
 ## The sixteen pages
 
@@ -43,7 +70,7 @@ in the feed.
 | Products | `https://dummyjson.com/products` | 194 products: title, price, thumbnail, category, rating |
 | Projects | `https://databasesample.com/mock/enterprise-resource-planning-system/projects` | 172 projects, with the owner resolved from the employees resource |
 | Tasks | `https://databasesample.com/mock/enterprise-resource-planning-system/tasks` | 240 tasks, with the assignee resolved the same way |
-| Tech | `https://hacker-news.firebaseio.com/v0/topstories.json` then `/v0/item/{id}.json` | The first 20 stories: title, author, score, comments, link |
+| Tech | `https://hacker-news.firebaseio.com/v0/topstories.json`, then `/v0/item/{id}.json` | The first 20 stories: title, author, score, comments, link |
 | Events | `https://example-data.com/api/v1/events?limit=25` | 25 events: title, description, venue, online flag, start, attendee count |
 
 **These are third-party APIs.** They are rate-limited, they can change shape,
@@ -62,6 +89,24 @@ dependency rather than a database:
 
 **There are no writes to any API.** This build only ever sends `GET`.
 
+## Run it
+
+```bash
+git clone https://github.com/nasser-mohammed-dev/devboard.git
+cd devboard
+npm install
+npm run build      # SCSS and Tailwind into public/css
+npm run serve      # http://localhost:5173
+```
+
+`npm run build` is only needed after a change to the styles: the compiled CSS is
+committed, so the pages open straight from disk without Node at all. The feed
+itself needs a connection either way, because every item comes from an API.
+
+With no session, every account page shows a gate that leads to the login form.
+Create an account there, or on `register.html`, and the sample entries appear on
+the first visit.
+
 ## Structure
 
 ```
@@ -74,8 +119,9 @@ public/js/views/   item-view  entry-form  entry-page  entry-detail  team-form
 public/js/pages/   one file per page, each extends BasePage
 public/js/i18n/    en.js, fr.js, i18n.js
 src/scss/          7-1: abstracts, base, layout, components, pages, themes, vendors
+src/tailwind/      input.css: the Tailwind entry point and its theme tokens
 tests/             e2e.mjs (94 browser checks), images.mjs (the pictures of
-                   Lists and Content), i18n-coverage.mjs (dictionary parity)
+                   Lists and Content), profile.mjs, i18n-coverage.mjs (dictionary parity)
 tools/             screenshots.mjs, docmap.mjs (the code map and its check)
 screenshots/       the set shipped with this project
 build_pages.py     writes the sixteen HTML files from one template
@@ -145,7 +191,8 @@ A list entry and a content entry keep up to three pictures in `images`, and the
 first one is the cover. That cover is what the card shows in every view mode,
 what the star keeps, and what the favorites row shows; the detail page shows
 the whole set with a thumbnail strip under it. An entry with no picture falls
-back to the icon of its surface, so a card is never empty.
+back to the icon of its surface, so a card is never empty. The profile keeps
+its own set, five at most, with one of them marked as the main picture.
 
 A picture is read from the file input, checked against the three accepted
 image types in `core/validation.js`, and shrunk to a 900px side before it is
@@ -184,30 +231,38 @@ npm run docs:check   # fail if a doc comment or a map link is stale
 ```
 
 `test:e2e` and `shots` drive headless Chrome against the live APIs, so both
-need a network connection. `test:i18n`, `test:profile` and `test:images` need
-nothing: they run against the local pages only.
+need a network connection and a Chrome binary (they look at
+`/usr/bin/google-chrome`, or at the path in the `CHROME` environment variable).
+`test:i18n`, `test:profile` and `test:images` need nothing: they run against
+the local pages only.
 
 ## Finding your way around the code
 
-Every function carries a comment above it with two things: what it is for, and where it is used.
+[**CODE-MAP.md**](CODE-MAP.md) is the map: the folders, the pages and the script
+order each one loads, every file with a table of its functions, and the
+third-party and generated files that are deliberately not annotated. It covers
+443 named symbols (401 functions and 42 classes), plus 387 anonymous callbacks,
+across 58 source files and 16 pages. Open it first when you are looking for
+where something happens.
+
+Every function also carries a comment above it with two things: what it is for, and where it is used.
 
 ```js
 /**
- * The picture an item shows: a feed item carries one, an entry carries up to
- * three and the first is its cover.
- * Used by: public/js/views/item-view.js:98 (ItemView.node)
+ * The picture an item shows: a feed item carries one, an entry carries up to three and the first is its
+ * cover. Reading only `image` left every entry without a picture on the lists, the stars and the
+ * favorites page.
+ * Used by: public/js/views/item-view.js:78 (ItemView.picture())
  */
 static picture(item) {
+  return item.image ?? item.images?.[0] ?? '';
+}
 ```
 
 The `Used by:` line names real call sites with their file and line, so it can be clicked. It says
 when the function is a hook a base class calls (`this.mount()`), when it is handed over as a
 callback, when it is only reached through a variable whose type cannot be checked, and when nothing
 in the project calls it at all.
-
-`CODE-MAP.md` holds the same information as one document: the folders, the pages and their script
-order, every file with a table of its functions, and the third-party and generated files that are
-deliberately not annotated. Open it first when you are looking for where something happens.
 
 Line numbers move as the code changes, so the links are generated rather than typed:
 
@@ -216,8 +271,23 @@ npm run docs:check   # lists every comment or map link whose line no longer hold
 npm run docs         # rewrites them, in the code and in CODE-MAP.md
 ```
 
+## Scope and limits
+
+- There is no server and no API of its own. The account, the records and the
+  preferences are this browser's `localStorage`, so another browser starts
+  empty, and "delete account data" wipes the account with them.
+- The sign-in gate and the developer unlock are interface gates, not a security
+  boundary. Everything runs in the browser, and the developer page says so.
+- The six feeds belong to other people. They can be slow, rate-limited or
+  change shape, and the app reports that instead of showing a cached copy as
+  live.
+- `bootstrap` and `jquery` are listed in `package.json` and vendored in
+  `public/vendor/`, but no page links them: the interface is the project's own
+  SCSS plus Tailwind utilities.
+
 ## Credits
 
 Data from DummyJSON, the databasesample ERP mock, Hacker News and
 example-data.com. Icons from Material Icons, Font Awesome and Bootstrap Icons.
-Fonts are open-source families served from `public/vendor/`.
+The interface font stack starts at Inter and falls back to the system font; the
+Material Symbols icon font is self-hosted in `public/vendor/fonts/`.
