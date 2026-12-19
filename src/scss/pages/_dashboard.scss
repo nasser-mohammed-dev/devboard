@@ -1,0 +1,152 @@
+@use '../abstracts' as *;
+
+.db-dash {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: $space-4;
+
+  &__primary {
+    grid-column: span 4;
+    grid-row: span 2;
+    display: grid;
+    align-content: start;
+    gap: $space-3;
+    padding: $space-5;
+    background: var(--db-accent-soft);
+    border-color: color-mix(in srgb, var(--db-accent) 30%, var(--db-border));
+  }
+
+  &__stat {
+    grid-column: span 4;
+  }
+
+  &__wide {
+    grid-column: span 7;
+  }
+
+  &__side {
+    grid-column: span 5;
+  }
+}
+
+.db-stat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4 $space-5;
+  min-height: 108px;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--db-surface-2);
+    color: var(--db-accent);
+  }
+
+  &__label {
+    font-size: rem(12px);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--db-muted);
+  }
+
+  &__value {
+    font-size: rem(24px);
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__sub {
+    font-size: rem(12px);
+    color: var(--db-muted);
+  }
+}
+
+.db-primary {
+  &__label {
+    font-size: rem(12px);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--db-muted);
+  }
+
+  &__value {
+    font-size: rem(34px);
+    font-weight: 700;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__sub {
+    font-size: rem(13px);
+  }
+
+  &__bars {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__bar {
+    display: grid;
+    grid-template-columns: 74px 1fr 28px;
+    align-items: center;
+    gap: $space-2;
+    font-size: rem(12px);
+    color: var(--db-text);
+  }
+
+  &__track {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--db-accent) 20%, transparent);
+  }
+
+  &__fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--db-accent);
+  }
+}
+
+@include until($breakpoint-lg) {
+  .db-dash {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    &__primary,
+    &__stat {
+      grid-column: span 3;
+    }
+
+    &__primary {
+      grid-row: span 1;
+    }
+
+    &__wide,
+    &__side {
+      grid-column: span 6;
+    }
+  }
+}
+
+@include until($breakpoint-md) {
+  .db-dash {
+    grid-template-columns: 1fr;
+
+    &__primary,
+    &__stat,
+    &__wide,
+    &__side {
+      grid-column: auto;
+    }
+  }
+}

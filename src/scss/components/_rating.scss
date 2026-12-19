@@ -1,0 +1,23 @@
+@use '../abstracts' as *;
+
+// A rating out of five, as five icons and the number beside them
+.db-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  &__stars {
+    display: inline-flex;
+    color: #f59e0b;
+
+    .material-icons {
+      font-size: 16px;
+    }
+  }
+
+  &__value {
+    color: var(--db-muted);
+    font-size: rem(12px);
+    font-variant-numeric: tabular-nums;
+  }
+}

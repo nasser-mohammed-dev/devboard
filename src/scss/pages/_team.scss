@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+.db-team {
+  &__section {
+    margin-top: $space-6;
+  }
+
+  &__section-title {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    margin-bottom: $space-3;
+    font-size: rem(15px);
+  }
+
+  &__row.is-suspended td {
+    color: var(--db-muted);
+  }
+
+  &__card {
+    display: grid;
+    gap: $space-2;
+    padding: $space-4;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: $space-3;
+    margin: 0;
+    font-size: rem(13px);
+
+    dt {
+      color: var(--db-muted);
+      font-size: rem(12px);
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+}

@@ -1,0 +1,52 @@
+@use '../abstracts' as *;
+
+:root {
+  --db-accent: #4f46e5;
+  --db-accent-soft: #eef2ff;
+  --db-bg: #f6f7fb;
+  --db-surface: #ffffff;
+  --db-surface-2: #f9fafb;
+  --db-text: #111827;
+  --db-muted: #6b7280;
+  --db-border: #e5e7eb;
+  --db-success: #059669;
+  --db-warning: #b45309;
+  --db-danger: #dc2626;
+  --db-shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 8px 24px rgb(16 24 40 / 4%);
+}
+
+[data-theme='dark'] {
+  --db-accent: #818cf8;
+  --db-accent-soft: #1e1b4b;
+  --db-bg: #0b1020;
+  --db-surface: #141a2b;
+  --db-surface-2: #1b2237;
+  --db-text: #e8ecf5;
+  --db-muted: #98a2b3;
+  --db-border: #26304a;
+  --db-success: #34d399;
+  --db-warning: #fbbf24;
+  --db-danger: #f87171;
+  --db-shadow: 0 1px 2px rgb(0 0 0 / 40%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--db-bg);
+  color: var(--db-text);
+  font-family: $font-sans;
+  font-size: rem(15px);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}

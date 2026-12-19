@@ -1,0 +1,63 @@
+// Accents: one variable drives buttons, links, the active sidebar item, focus
+// rings, badges and the chart bars. Each accent carries a base colour, a
+// darker "strong" for hover, and a soft tint for backgrounds.
+[data-accent='indigo'] {
+  --db-accent: #4f46e5;
+  --db-accent-strong: #4338ca;
+  --db-accent-soft: #eef2ff;
+}
+
+[data-accent='teal'] {
+  --db-accent: #0d9488;
+  --db-accent-strong: #0f766e;
+  --db-accent-soft: #e6fffb;
+}
+
+[data-accent='amber'] {
+  --db-accent: #b45309;
+  --db-accent-strong: #92400e;
+  --db-accent-soft: #fef3c7;
+}
+
+[data-accent='rose'] {
+  --db-accent: #be123c;
+  --db-accent-strong: #9f1239;
+  --db-accent-soft: #ffe4e6;
+}
+
+[data-accent='blue'] {
+  --db-accent: #2563eb;
+  --db-accent-strong: #1d4ed8;
+  --db-accent-soft: #dbeafe;
+}
+
+// On a dark surface the same hues need to be lighter to stay readable
+[data-theme='dark'][data-accent='indigo'] {
+  --db-accent: #a5b4fc;
+  --db-accent-strong: #c7d2fe;
+  --db-accent-soft: #1e1b4b;
+}
+
+[data-theme='dark'][data-accent='teal'] {
+  --db-accent: #5eead4;
+  --db-accent-strong: #99f6e4;
+  --db-accent-soft: #042f2e;
+}
+
+[data-theme='dark'][data-accent='amber'] {
+  --db-accent: #fbbf24;
+  --db-accent-strong: #fcd34d;
+  --db-accent-soft: #3a2a0a;
+}
+
+[data-theme='dark'][data-accent='rose'] {
+  --db-accent: #fda4af;
+  --db-accent-strong: #fecdd3;
+  --db-accent-soft: #3f1220;
+}
+
+[data-theme='dark'][data-accent='blue'] {
+  --db-accent: #93c5fd;
+  --db-accent-strong: #bfdbfe;
+  --db-accent-soft: #10233f;
+}

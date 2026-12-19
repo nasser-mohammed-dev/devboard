@@ -1,0 +1,58 @@
+@use '../abstracts' as *;
+
+.db-table-wrap {
+  @include card;
+  overflow-x: auto;
+  box-shadow: var(--db-shadow);
+}
+
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: rem(14px);
+
+  th,
+  td {
+    padding: $space-3 $space-4;
+    text-align: left;
+    border-bottom: 1px solid var(--db-border);
+    vertical-align: middle;
+  }
+
+  th {
+    font-size: rem(12px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--db-muted);
+    background: var(--db-surface-2);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover {
+    background: var(--db-surface-2);
+  }
+
+  tr.is-local {
+    background: color-mix(in srgb, var(--db-accent) 7%, transparent);
+  }
+
+  &__id {
+    color: var(--db-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__actions {
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.db-person {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}

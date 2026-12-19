@@ -1,0 +1,110 @@
+@use '../abstracts' as *;
+
+// The picture slots of a form: three for an entry, five for the profile
+.db-media {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+
+  &__slot {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    overflow: hidden;
+    border: 1px solid var(--db-border);
+    border-radius: $radius;
+    background: var(--db-surface-2);
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__remove {
+    position: absolute;
+    inset-block-start: 2px;
+    inset-inline-end: 2px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(17 24 39 / 70%);
+    color: #fff;
+    cursor: pointer;
+
+    .material-icons {
+      font-size: 14px;
+    }
+  }
+
+  // The empty slot is the button that opens the file picker
+  &__add {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    gap: 2px;
+    border: 1px dashed var(--db-border);
+    border-radius: $radius;
+    background: transparent;
+    color: var(--db-muted);
+    font-size: rem(11px);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--db-accent);
+      color: var(--db-accent);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}
+
+// The gallery of a detail page: one picture large, the others beside it
+.db-gallery {
+  display: grid;
+  gap: $space-2;
+  grid-template-columns: 1fr;
+
+  &__main {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--db-border);
+    border-radius: $radius-lg;
+    background: var(--db-surface-2);
+  }
+
+  &__thumbs {
+    display: flex;
+    gap: $space-2;
+  }
+
+  &__thumb {
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid var(--db-border);
+    border-radius: $radius;
+    background: var(--db-surface-2);
+    cursor: pointer;
+
+    &.is-active {
+      border-color: var(--db-accent);
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}

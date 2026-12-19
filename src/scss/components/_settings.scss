@@ -1,0 +1,106 @@
+@use '../abstracts' as *;
+
+// One setting: a label and a line of explanation on the left, the control on
+// the right, stacked on a phone.
+.db-setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-4 $space-5;
+
+  &__head {
+    flex: 1 1 240px;
+  }
+
+  &__title {
+    font-size: rem(15px);
+    font-weight: 650;
+  }
+
+  &__hint {
+    margin-top: 2px;
+    color: var(--db-muted);
+    font-size: rem(13px);
+  }
+
+  &__control {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  &--danger {
+    border-color: color-mix(in srgb, var(--db-danger) 40%, var(--db-border));
+  }
+}
+
+// A row of buttons where exactly one is on: theme, language, rows per page
+.db-choice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--db-border);
+  border-radius: $radius;
+  background: var(--db-surface-2);
+
+  &__btn {
+    min-width: 52px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: $radius-sm;
+    background: transparent;
+    color: var(--db-muted);
+    font: inherit;
+    font-size: rem(13px);
+    font-weight: 650;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--db-text);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &.is-active {
+      background: var(--db-surface);
+      color: var(--db-accent);
+      box-shadow: var(--db-shadow);
+    }
+  }
+}
+
+// The five accents, as swatches. The colour comes in as --swatch on the button
+.db-swatches {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.db-swatch {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+  transition: transform $duration $ease;
+
+  &:hover {
+    transform: scale(1.08);
+  }
+
+  &.is-active {
+    border-color: var(--db-text);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

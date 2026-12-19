@@ -1,0 +1,46 @@
+@use '../abstracts' as *;
+
+.db-shell {
+  display: grid;
+  grid-template-columns: $sidebar-width 1fr;
+  min-height: 100vh;
+
+  @include until($breakpoint-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.db-shell__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.db-page {
+  flex: 1;
+  width: 100%;
+  max-width: $page-max;
+  margin: 0 auto;
+  padding: $space-6 $space-6 $space-7;
+
+  @include until($breakpoint-md) {
+    padding: $space-4 $space-4 $space-6;
+  }
+}
+
+.db-backdrop {
+  display: none;
+
+  @include until($breakpoint-md) {
+    position: fixed;
+    inset: 0;
+    background: rgb(11 16 32 / 45%);
+    z-index: 30;
+  }
+}
+
+.db-shell.is-menu-open .db-backdrop {
+  @include until($breakpoint-md) {
+    display: block;
+  }
+}

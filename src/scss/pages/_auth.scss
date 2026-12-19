@@ -1,0 +1,52 @@
+@use '../abstracts' as *;
+
+.db-login {
+  display: grid;
+  place-items: center;
+  padding-block: $space-6;
+}
+
+.db-login__card {
+  width: min(440px, 100%);
+  display: grid;
+  gap: $space-3;
+}
+
+.db-login__title {
+  font-size: rem(20px);
+}
+
+.db-login__subtitle {
+  color: var(--db-muted);
+  font-size: rem(13px);
+}
+
+.db-login__back {
+  font-size: rem(13px);
+}
+
+.db-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--db-border);
+  border-radius: $radius;
+  background: var(--db-surface-2);
+
+  &__btn {
+    padding: 6px 12px;
+    border: 0;
+    border-radius: $radius-sm;
+    background: none;
+    color: var(--db-muted);
+    font: inherit;
+    font-size: rem(13px);
+    font-weight: 600;
+    cursor: pointer;
+
+    &.is-active {
+      background: var(--db-surface);
+      color: var(--db-text);
+      box-shadow: var(--db-shadow);
+    }
+  }
+}

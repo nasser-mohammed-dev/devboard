@@ -1,0 +1,91 @@
+@use '../abstracts' as *;
+
+.db-entries {
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: $space-3;
+    margin-bottom: $space-5;
+
+    .db-page__head {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.db-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: $space-5;
+
+  &__title {
+    font-size: rem(24px);
+    margin-bottom: $space-1;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-2;
+    color: var(--db-muted);
+    font-size: rem(13px);
+  }
+
+  &__price {
+    font-size: rem(28px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__text {
+    margin-top: $space-4;
+    color: var(--db-text);
+    white-space: pre-wrap;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    margin-top: $space-4;
+  }
+
+  &__facts {
+    display: grid;
+    gap: $space-3;
+    margin: $space-4 0 0;
+  }
+
+  &__fact {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: $space-2;
+    font-size: rem(13px);
+
+    dt {
+      color: var(--db-muted);
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: $space-4;
+    font-size: rem(13px);
+  }
+}
+
+@include until($breakpoint-md) {
+  .db-detail {
+    grid-template-columns: 1fr;
+  }
+}

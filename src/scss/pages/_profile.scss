@@ -1,0 +1,70 @@
+@use '../abstracts' as *;
+
+.db-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: $space-4;
+  align-items: start;
+
+  &__identity {
+    display: grid;
+    justify-items: center;
+    gap: $space-2;
+    padding: $space-5;
+    text-align: center;
+  }
+
+  &__name {
+    font-size: rem(18px);
+  }
+
+  &__email {
+    color: var(--db-muted);
+    font-size: rem(13px);
+    overflow-wrap: anywhere;
+  }
+
+  &__pictures {
+    display: grid;
+    gap: $space-3;
+    margin-top: $space-3;
+  }
+
+  &__picture {
+    position: relative;
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-2;
+    border: 1px solid var(--db-border);
+    border-radius: $radius;
+
+    &.is-main {
+      border-color: var(--db-accent);
+      background: var(--db-accent-soft);
+    }
+  }
+
+  &__thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: $radius-sm;
+    object-fit: cover;
+  }
+
+  &__picture-actions {
+    display: flex;
+    gap: 2px;
+  }
+
+  &__form {
+    padding: $space-5;
+  }
+}
+
+@include until($breakpoint-md) {
+  .db-profile {
+    grid-template-columns: 1fr;
+  }
+}

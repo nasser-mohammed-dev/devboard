@@ -1,0 +1,54 @@
+@use '../abstracts' as *;
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.db-skip {
+  position: absolute;
+  left: -999px;
+  z-index: 100;
+
+  &:focus {
+    left: $space-3;
+    top: $space-3;
+    padding: $space-2 $space-4;
+    background: var(--db-surface);
+    border-radius: $radius;
+    box-shadow: var(--db-shadow);
+  }
+}
+
+.material-icons {
+  font-size: 20px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+// Long words in a table or a card must wrap instead of pushing the page wide
+.db-page,
+.db-card,
+.db-list__text,
+.db-table td {
+  overflow-wrap: anywhere;
+}
+
+.db-table-wrap {
+  max-width: 100%;
+}
+
+// The catalog switcher jumps to a section; move there instead of teleporting,
+// unless the visitor asked for less motion
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

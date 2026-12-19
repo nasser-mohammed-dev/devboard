@@ -1,0 +1,37 @@
+@use '../abstracts' as *;
+
+.db-people {
+  &__panel {
+    display: flex;
+    gap: $space-4;
+    align-items: start;
+    padding: $space-3 $space-4;
+    border-radius: $radius;
+    background: var(--db-surface-2);
+  }
+
+  &__picture {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--db-surface);
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: $space-2 $space-4;
+    margin: 0;
+    font-size: rem(13px);
+
+    dt {
+      color: var(--db-muted);
+      font-size: rem(12px);
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+}

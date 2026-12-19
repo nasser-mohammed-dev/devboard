@@ -1,0 +1,35 @@
+@use '../abstracts' as *;
+
+// The two sections of the catalog, as one switcher above them
+.db-switcher {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: $space-5;
+  border: 1px solid var(--db-border);
+  border-radius: $radius;
+  background: var(--db-surface-2);
+
+  &__btn {
+    padding: 6px 14px;
+    border-radius: $radius-sm;
+    color: var(--db-muted);
+    font-size: rem(13px);
+    font-weight: 650;
+
+    &:hover {
+      color: var(--db-text);
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &.is-active {
+      background: var(--db-surface);
+      color: var(--db-accent);
+      box-shadow: var(--db-shadow);
+    }
+  }
+}

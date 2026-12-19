@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+// The second step of the developer tools: the page is open, the panel is not
+.db-lock {
+  display: grid;
+  justify-items: center;
+  gap: $space-3;
+  max-width: 520px;
+  margin: $space-6 auto;
+  padding: $space-6;
+  text-align: center;
+  @include card;
+  box-shadow: var(--db-shadow);
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--db-accent-soft);
+    color: var(--db-accent);
+  }
+
+  &__title {
+    font-size: rem(18px);
+  }
+
+  &__text {
+    color: var(--db-muted);
+    font-size: rem(14px);
+  }
+
+  &__warning {
+    padding: $space-3;
+    border-radius: $radius;
+    background: color-mix(in srgb, var(--db-warning) 12%, transparent);
+    color: var(--db-text);
+    font-size: rem(13px);
+    text-align: start;
+  }
+}

@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+// Grid, card, list: three icon buttons in the toolbar. The active one is the
+// accent colour, so the mode in force is readable at a glance.
+.db-viewswitch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--db-border);
+  border-radius: $radius;
+  background: var(--db-surface-2);
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 28px;
+    border: 0;
+    border-radius: $radius-sm;
+    background: transparent;
+    color: var(--db-muted);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--db-text);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &.is-active {
+      background: var(--db-surface);
+      color: var(--db-accent);
+      box-shadow: var(--db-shadow);
+    }
+  }
+}

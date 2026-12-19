@@ -1,0 +1,21 @@
+@use '../abstracts' as *;
+
+.btn {
+  --bs-btn-border-radius: #{$radius};
+  font-family: $font-sans;
+}
+
+.modal-content,
+.modal-header,
+.modal-footer {
+  border-color: var(--db-border);
+}
+
+.modal-content {
+  background: var(--db-surface);
+  color: var(--db-text);
+}
+
+.badge {
+  font-family: $font-sans;
+}

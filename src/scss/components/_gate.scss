@@ -1,0 +1,48 @@
+@use '../abstracts' as *;
+
+.db-gate {
+  display: grid;
+  place-items: center;
+  padding: $space-7 $space-4;
+}
+
+.db-gate__card {
+  display: grid;
+  justify-items: center;
+  gap: $space-3;
+  max-width: 460px;
+  padding: $space-6;
+  text-align: center;
+  @include card;
+  box-shadow: var(--db-shadow);
+}
+
+.db-gate__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--db-accent-soft);
+  color: var(--db-accent);
+}
+
+.db-gate__title {
+  font-size: rem(18px);
+}
+
+.db-gate__text {
+  color: var(--db-muted);
+  font-size: rem(14px);
+}
+
+.db-gate__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  justify-content: center;
+}
+
+.db-gate__back {
+  font-size: rem(13px);
+}

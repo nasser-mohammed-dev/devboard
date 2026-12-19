@@ -1,0 +1,51 @@
+@use '../abstracts' as *;
+
+// The storage table of the developer tools, and the JSON box beside it
+.db-storage {
+  display: grid;
+  gap: $space-3;
+  margin-top: $space-3;
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: $space-2;
+    padding-block: 6px;
+    border-bottom: 1px solid var(--db-border);
+    font-size: rem(13px);
+    font-family: $font-mono;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  &__key {
+    overflow-wrap: anywhere;
+  }
+
+  &__size {
+    color: var(--db-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__empty {
+    color: var(--db-muted);
+    font-size: rem(13px);
+  }
+}
+
+.db-code {
+  max-height: 320px;
+  margin: $space-3 0 0;
+  padding: $space-3;
+  overflow: auto;
+  border: 1px solid var(--db-border);
+  border-radius: $radius;
+  background: var(--db-surface-2);
+  color: var(--db-text);
+  font-family: $font-mono;
+  font-size: rem(12px);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,23 @@
+@use '../abstracts' as *;
+
+.db-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  margin-top: $space-4;
+  font-size: rem(13px);
+  color: var(--db-muted);
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__page {
+    font-variant-numeric: tabular-nums;
+  }
+}
+

@@ -1,0 +1,40 @@
+@use '../abstracts' as *;
+
+.db-toasts {
+  position: fixed;
+  inset-inline-end: $space-5;
+  inset-block-end: $space-5;
+  z-index: 80;
+  display: grid;
+  gap: $space-2;
+}
+
+.db-toast {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  min-width: 260px;
+  padding: $space-3 $space-4;
+  border-radius: $radius;
+  background: var(--db-surface);
+  border: 1px solid var(--db-border);
+  border-inline-start: 3px solid var(--db-success);
+  box-shadow: var(--db-shadow);
+
+  &--error {
+    border-inline-start-color: var(--db-danger);
+  }
+
+  &__text {
+    font-size: rem(13px);
+    font-weight: 500;
+  }
+
+  &__close {
+    margin-inline-start: auto;
+    border: 0;
+    background: none;
+    color: var(--db-muted);
+    cursor: pointer;
+  }
+}

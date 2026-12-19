@@ -1,0 +1,71 @@
+@use '../abstracts' as *;
+
+.db-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: $radius;
+  background: var(--db-accent);
+  color: #fff;
+  font: inherit;
+  font-size: rem(14px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter $duration $ease, background $duration $ease;
+
+  &:hover:not(:disabled) {
+    background: var(--db-accent-strong);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &--ghost {
+    background: var(--db-surface);
+    border-color: var(--db-border);
+    color: var(--db-text);
+
+    &:hover:not(:disabled) {
+      background: var(--db-surface-2);
+    }
+  }
+
+  &--danger {
+    background: var(--db-danger);
+  }
+
+  &--sm {
+    padding: 4px 10px;
+    font-size: rem(13px);
+  }
+
+  &--icon {
+    padding: 6px;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    color: var(--db-text);
+
+    &:hover:not(:disabled) {
+      background: var(--db-surface-2);
+    }
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  // A button that shows a state, such as the star on the product page
+  &.is-on {
+    color: #f59e0b;
+  }
+}

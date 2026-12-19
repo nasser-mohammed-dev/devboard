@@ -1,0 +1,22 @@
+@use '../abstracts' as *;
+
+.db-settings {
+  display: grid;
+  gap: $space-3;
+
+  &__gate {
+    display: grid;
+    gap: $space-3;
+  }
+
+  &__end {
+    margin-top: $space-6;
+    padding-top: $space-5;
+    border-top: 1px solid var(--db-border);
+  }
+
+  &__note {
+    color: var(--db-muted);
+    font-size: rem(13px);
+  }
+}

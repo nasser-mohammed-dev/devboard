@@ -1,0 +1,152 @@
+@use '../abstracts' as *;
+
+.db-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  height: $header-height;
+  padding-inline: $space-5;
+  background: color-mix(in srgb, var(--db-surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--db-border);
+
+  @include until($breakpoint-md) {
+    padding-inline: $space-3;
+  }
+}
+
+.db-header__title {
+  font-size: rem(16px);
+  font-weight: 650;
+}
+
+.db-header__menu {
+  display: none;
+
+  @include until($breakpoint-md) {
+    display: inline-flex;
+  }
+}
+
+.db-header__actions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin-inline-start: auto;
+}
+
+.db-account {
+  position: relative;
+}
+
+.db-account__button {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid var(--db-border);
+  border-radius: 999px;
+  background: var(--db-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.db-account__name {
+  font-size: rem(13px);
+  font-weight: 600;
+}
+
+.db-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--db-accent-soft);
+  color: var(--db-accent);
+  font-size: rem(12px);
+  font-weight: 700;
+
+  &--sm {
+    width: 28px;
+    height: 28px;
+    font-size: rem(11px);
+  }
+
+  &--xl {
+    width: 96px;
+    height: 96px;
+    font-size: rem(28px);
+  }
+}
+
+.db-avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.db-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  display: none;
+  min-width: 240px;
+  padding: $space-2;
+  background: var(--db-surface);
+  border: 1px solid var(--db-border);
+  border-radius: $radius;
+  box-shadow: var(--db-shadow);
+}
+
+.db-shell.is-menu-open .db-menu {
+  display: grid;
+  gap: 2px;
+}
+
+.db-menu__head {
+  display: grid;
+  padding: $space-2;
+  font-size: rem(12px);
+  color: var(--db-muted);
+}
+
+.db-menu__link {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2;
+  border: 0;
+  border-radius: $radius-sm;
+  background: none;
+  color: var(--db-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--db-surface-2);
+    text-decoration: none;
+  }
+}
+
+// On a phone the account shows the avatar only, so the header fits
+@media (max-width: 640px) {
+  .db-header {
+    gap: $space-2;
+    padding-inline: $space-2;
+  }
+
+  .db-account__name {
+    display: none;
+  }
+
+  .db-header__title {
+    font-size: rem(14px);
+  }
+}

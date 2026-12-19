@@ -1,0 +1,62 @@
+@use '../abstracts' as *;
+
+.db-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-bottom: $space-4;
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--db-border);
+    border-radius: 999px;
+    background: var(--db-surface);
+    color: var(--db-text);
+    font: inherit;
+    font-size: rem(13px);
+    font-weight: 600;
+    cursor: pointer;
+
+    .material-icons {
+      font-size: 16px;
+      color: var(--db-muted);
+    }
+
+    &:hover {
+      border-color: var(--db-accent);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &.is-active {
+      background: var(--db-accent-soft);
+      border-color: color-mix(in srgb, var(--db-accent) 40%, var(--db-border));
+      color: var(--db-accent);
+
+      .material-icons {
+        color: var(--db-accent);
+      }
+    }
+  }
+
+  &__count {
+    color: var(--db-muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.db-source-note {
+  margin-bottom: $space-4;
+  padding: $space-3 $space-4;
+  border-inline-start: 3px solid var(--db-accent);
+  border-radius: $radius-sm;
+  background: var(--db-surface-2);
+  color: var(--db-muted);
+  font-size: rem(13px);
+}

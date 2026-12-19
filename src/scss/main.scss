@@ -1,0 +1,52 @@
+
+@use 'abstracts' as *;
+
+// 1) Base
+@use 'base/root';
+@use 'base/accents';
+@use 'base/typography';
+@use 'base/helpers';
+
+// 2) Layout
+@use 'layout/shell';
+@use 'layout/sidebar';
+@use 'layout/header';
+
+// 3) Components
+@use 'components/button';
+@use 'components/card';
+@use 'components/badge';
+@use 'components/table';
+@use 'components/form';
+@use 'components/modal';
+@use 'components/toast';
+@use 'components/empty-state';
+@use 'components/gate';
+@use 'components/skeleton';
+@use 'components/pagination';
+@use 'components/list-item';
+@use 'components/rating';
+@use 'components/switcher';
+@use 'components/item';
+@use 'components/view-switch';
+@use 'components/media';
+@use 'components/lock';
+@use 'components/storage';
+// Both files are called settings: one holds the component, the other the page
+@use 'components/settings' as settings-component;
+
+// 4) Pages
+@use 'pages/dashboard';
+@use 'pages/feeds';
+@use 'pages/entries';
+@use 'pages/users';
+@use 'pages/team';
+@use 'pages/favorites';
+@use 'pages/profile';
+@use 'pages/settings' as settings-page;
+@use 'pages/devtools';
+@use 'pages/auth';
+
+// 5) Themes and third-party bridges
+@use 'themes/dark';
+@use 'vendors/bootstrap-bridge';

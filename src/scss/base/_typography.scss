@@ -1,0 +1,45 @@
+@use '../abstracts' as *;
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--db-accent);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.db-page__head {
+  display: grid;
+  gap: $space-1;
+  margin-bottom: $space-5;
+}
+
+.db-page__title {
+  font-size: rem(26px);
+}
+
+.db-page__subtitle {
+  color: var(--db-muted);
+  max-width: 70ch;
+}
+
+.db-note {
+  margin-top: $space-5;
+  color: var(--db-muted);
+  font-size: rem(13px);
+}
+
+.db-link {
+  color: var(--db-accent);
+}

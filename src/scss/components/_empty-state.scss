@@ -1,0 +1,25 @@
+@use '../abstracts' as *;
+
+.db-state {
+  display: grid;
+  justify-items: center;
+  gap: $space-2;
+  padding: $space-6 $space-4;
+  text-align: center;
+
+  &__icon {
+    font-size: 32px;
+    color: var(--db-muted);
+  }
+
+  &__title {
+    font-size: rem(15px);
+  }
+
+  &__text {
+    color: var(--db-muted);
+    font-size: rem(13px);
+    max-width: 46ch;
+  }
+}
+

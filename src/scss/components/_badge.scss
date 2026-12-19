@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+.db-badge {
+  display: inline-flex;
+  // A badge is a label, not a bar: inside a grid card it keeps its own width
+  justify-self: start;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--db-surface-2);
+  border: 1px solid var(--db-border);
+  color: var(--db-muted);
+  font-size: rem(12px);
+  font-weight: 600;
+  white-space: nowrap;
+
+  &--success {
+    background: color-mix(in srgb, var(--db-success) 12%, transparent);
+    border-color: transparent;
+    color: var(--db-success);
+  }
+
+  &--warning {
+    background: color-mix(in srgb, var(--db-warning) 14%, transparent);
+    border-color: transparent;
+    color: var(--db-warning);
+  }
+
+  &--danger {
+    background: color-mix(in srgb, var(--db-danger) 12%, transparent);
+    border-color: transparent;
+    color: var(--db-danger);
+  }
+}
+
+.db-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--db-accent);
+  flex: none;
+}

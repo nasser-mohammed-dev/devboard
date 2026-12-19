@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+// Placeholder blocks while a list loads
+.db-skeleton {
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--db-surface-2), var(--db-border), var(--db-surface-2));
+  background-size: 200% 100%;
+  animation: db-skeleton 1.2s ease-in-out infinite;
+
+  &--lg {
+    height: 20px;
+  }
+
+  &--row {
+    margin-block: $space-3;
+  }
+}
+
+@keyframes db-skeleton {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}

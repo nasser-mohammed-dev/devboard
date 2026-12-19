@@ -1,0 +1,125 @@
+@use '../abstracts' as *;
+
+.db-input,
+.db-select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--db-border);
+  border-radius: $radius;
+  background: var(--db-surface);
+  color: var(--db-text);
+  font: inherit;
+  font-size: rem(14px);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.db-select--auto {
+  width: auto;
+}
+
+.db-select--sm {
+  padding: 4px 6px;
+  font-size: rem(13px);
+}
+
+.db-form {
+  display: grid;
+  gap: $space-4;
+}
+
+.db-field {
+  display: grid;
+  gap: 6px;
+  font-size: rem(13px);
+  font-weight: 600;
+
+  &--inline {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-weight: 500;
+    color: var(--db-muted);
+  }
+
+  &__hint {
+    font-weight: 400;
+    color: var(--db-muted);
+  }
+
+  &__error {
+    color: var(--db-danger);
+    font-size: rem(13px);
+    font-weight: 600;
+  }
+}
+
+.db-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-3;
+  margin-bottom: $space-4;
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    flex: 1 1 260px;
+    padding-inline: $space-3;
+    border: 1px solid var(--db-border);
+    border-radius: $radius;
+    background: var(--db-surface);
+    color: var(--db-muted);
+
+    .db-input {
+      border: 0;
+      padding-inline: 0;
+      background: transparent;
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+  }
+
+  &__count {
+    margin-inline-start: auto;
+    color: var(--db-muted);
+    font-size: rem(13px);
+  }
+}
+
+.db-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: 6px 10px;
+  border: 1px solid var(--db-border);
+  border-radius: $radius;
+  background: var(--db-surface);
+  font-size: rem(13px);
+  cursor: pointer;
+
+  input {
+    accent-color: var(--db-accent);
+  }
+
+  .material-icons {
+    font-size: 16px;
+    color: var(--db-warning);
+  }
+}
+
+.db-local-note {
+  display: inline-flex;
+  margin-bottom: $space-3;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--db-accent-soft);
+  color: var(--db-accent);
+  font-size: rem(12px);
+  font-weight: 600;
+}

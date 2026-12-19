@@ -1,0 +1,35 @@
+@use '../abstracts' as *;
+
+.db-favorites {
+  display: grid;
+  gap: $space-4;
+
+  &__group {
+    display: grid;
+    gap: $space-2;
+    margin-top: $space-3;
+  }
+
+  &__group-title {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: rem(13px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--db-muted);
+  }
+
+  &__img {
+    width: 34px;
+    height: 34px;
+    border-radius: $radius-sm;
+    object-fit: cover;
+    background: var(--db-surface-2);
+  }
+
+  &__link {
+    font-weight: 600;
+  }
+}

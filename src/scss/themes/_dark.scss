@@ -1,0 +1,26 @@
+@use '../abstracts' as *;
+
+
+[data-theme='dark'] {
+  .db-sidebar,
+  .db-header {
+    border-color: var(--db-border);
+  }
+
+  .db-item__star.is-on {
+    color: #fbbf24;
+  }
+
+  .db-btn:not(.db-btn--ghost):not(.db-btn--icon) {
+    color: #0b1020;
+  }
+}
+
+
+[data-theme='dark'] {
+  .db-btn--ghost {
+    background: var(--db-surface-2);
+    border-color: var(--db-border);
+    color: var(--db-text);
+  }
+}
