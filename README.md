@@ -27,7 +27,7 @@ step needed to look at it.
 | `team.html` | The team: add, edit, suspend, delete. Suspended members move to their own block |
 | `team-member.html` | One member by id |
 | `favorites.html` | Everything starred, grouped, removable from here |
-| `profile.html` | Account data and up to five pictures, one of them the main one |
+| `profile.html` | Read-only account details, a separate editor, and up to five pictures |
 | `settings.html` | Language, theme, brand colour, rows per page, one view mode per surface, developer tools, sign out |
 | `devtools.html` | The styleguide and the storage utilities, behind the sign-in and an explicit unlock |
 
@@ -74,10 +74,12 @@ public/js/views/   item-view  entry-form  entry-page  entry-detail  team-form
 public/js/pages/   one file per page, each extends BasePage
 public/js/i18n/    en.js, fr.js, i18n.js
 src/scss/          7-1: abstracts, base, layout, components, pages, themes, vendors
-tests/             e2e.mjs (94 browser checks), i18n-coverage.mjs (dictionary parity)
-tools/             screenshots.mjs
+tests/             e2e.mjs (94 browser checks), images.mjs (the pictures of
+                   Lists and Content), i18n-coverage.mjs (dictionary parity)
+tools/             screenshots.mjs, docmap.mjs (the code map and its check)
 screenshots/       the set shipped with this project
 build_pages.py     writes the sixteen HTML files from one template
+CODE-MAP.md        every file, and every function with where it is used
 ```
 
 Every file is a classic script wrapped in an IIFE that publishes onto one
@@ -96,6 +98,20 @@ lists, content and the owner's feed entries (`devboard:entries:<accountId>`);
 `core/team-store.js` holds the team (`devboard:team:<accountId>`);
 `core/favorites-store.js` keeps the stars on the account itself, because a star
 can point at a feed item or at one of the owner's entries.
+
+## The shell at each size
+
+One panel, three sizes. On a large screen the sidebar is a 288px column and on a
+medium one it is 268px; below 900px the same panel becomes a drawer over the
+page, 320px wide, and on a phone (or a phone on its side) it is the whole
+screen. The drawer closes with its own X, with Escape, or with a tap on the dim
+layer beside it.
+
+`div.db-backdrop` is that dim layer, not the panel: it is the size of the
+viewport at every width and it only draws while the drawer is open. The
+hamburger and the drawer's close button exist only where the drawer does, and
+the account dropdown in the header keeps its own state, so it still opens on a
+phone where the drawer covers the page.
 
 ## What is client-side, and why
 
@@ -123,6 +139,19 @@ records: editable, deletable, and never restored once deleted (the stored
 payload carries a `seeded` flag). "Put the samples back" on the developer page
 is the one way to get them again. The feed itself has no samples at all.
 
+## The pictures of an entry
+
+A list entry and a content entry keep up to three pictures in `images`, and the
+first one is the cover. That cover is what the card shows in every view mode,
+what the star keeps, and what the favorites row shows; the detail page shows
+the whole set with a thumbnail strip under it. An entry with no picture falls
+back to the icon of its surface, so a card is never empty.
+
+A picture is read from the file input, checked against the three accepted
+image types in `core/validation.js`, and shrunk to a 900px side before it is
+stored: `localStorage` holds about five megabytes, and one phone photo is most
+of that.
+
 ## The data is shown as it is
 
 - 91 of 172 projects have an `end_date` before their `start_date`. The feed
@@ -140,16 +169,52 @@ is the one way to get them again. The feed itself has no samples at all.
 npm run build        # SCSS and Tailwind into public/css
 npm run serve        # http-server on :5173
 npm run test:i18n    # the two dictionaries agree, and every key used exists
+npm run test:profile # profile view/edit, save/cancel, reload and responsive layout
+npm run test:images  # entry pictures: the samples, a real upload, the card in
+                     # all three view modes, the detail page, reload, the star,
+                     # the favorites row, and removing a picture
 npm run test:e2e     # 94 browser checks: sixteen pages, the gate, registration,
                      # sign-in, six feed sources, create/edit/reload in Lists and
                      # Content, three view modes, suspend, favorites on both
                      # surfaces, the developer gate, EN/FR, theme, accent, rows,
                      # the sign-out row, and a clean console
 npm run shots        # regenerate the screenshots into screenshots/
+npm run docs         # rewrite the Used by lines and CODE-MAP.md
+npm run docs:check   # fail if a doc comment or a map link is stale
 ```
 
 `test:e2e` and `shots` drive headless Chrome against the live APIs, so both
-need a network connection. `npm run test:i18n` needs nothing.
+need a network connection. `test:i18n`, `test:profile` and `test:images` need
+nothing: they run against the local pages only.
+
+## Finding your way around the code
+
+Every function carries a comment above it with two things: what it is for, and where it is used.
+
+```js
+/**
+ * The picture an item shows: a feed item carries one, an entry carries up to
+ * three and the first is its cover.
+ * Used by: public/js/views/item-view.js:98 (ItemView.node)
+ */
+static picture(item) {
+```
+
+The `Used by:` line names real call sites with their file and line, so it can be clicked. It says
+when the function is a hook a base class calls (`this.mount()`), when it is handed over as a
+callback, when it is only reached through a variable whose type cannot be checked, and when nothing
+in the project calls it at all.
+
+`CODE-MAP.md` holds the same information as one document: the folders, the pages and their script
+order, every file with a table of its functions, and the third-party and generated files that are
+deliberately not annotated. Open it first when you are looking for where something happens.
+
+Line numbers move as the code changes, so the links are generated rather than typed:
+
+```bash
+npm run docs:check   # lists every comment or map link whose line no longer holds the symbol
+npm run docs         # rewrites them, in the code and in CODE-MAP.md
+```
 
 ## Credits
 

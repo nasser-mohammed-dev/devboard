@@ -1,9 +1,24 @@
+#!/usr/bin/env node
+// ============================================================
+// tests/i18n-coverage.mjs — the two dictionaries must agree
+//
+// Reads every t('key') and data-i18n="key" in the code and the pages, then
+// checks the key exists in both en.js and fr.js. Keys that are only chosen at
+// runtime (a category kind, a collection name) are matched against the lists
+// the app itself declares, so a real miss is still caught.
+//
+//   npm run test:i18n
+// ============================================================
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 
+/**
+ * Loads one language dictionary into an empty sandbox and returns the object it registered.
+ * Used by: tests/i18n-coverage.mjs:28 (loadDict()), tests/i18n-coverage.mjs:29 (loadDict())
+ */
 function loadDict(lang) {
   const sandbox = { window: {} };
   runInNewContext(
@@ -16,6 +31,10 @@ function loadDict(lang) {
 const en = loadDict("en");
 const fr = loadDict("fr");
 
+/**
+ * Every file under a directory, recursively, for the key scan.
+ * Used by: tests/i18n-coverage.mjs:38 (walk()), tests/i18n-coverage.mjs:45 (walk())
+ */
 function walk(dir, files = []) {
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry);
@@ -40,6 +59,7 @@ for (const file of walk(join(ROOT, "public"))) {
     used.add(match[1]);
 }
 
+// Keys the code builds at runtime, matched against the app's own lists
 const KINDS = [
   "product",
   "service",
@@ -88,9 +108,13 @@ for (const key of used) {
   if (!(key in en)) problems.push(`used but not defined: ${key}`);
 }
 
+// A key nothing reads is dead weight, but a key chosen at runtime is not:
+// report those as a count, and fail only on a key that cannot be resolved.
+// Anonymous per-item callback for [...used].filter(), inside walk. Also: per-item callback for [...used].some(), inside walk.
 const unresolved = [...used].filter(
   (key) => !(key in en) && !dynamic.some((re) => re.test(key)),
 );
+// Anonymous per-item callback for Object.filter(), inside walk. Also: per-item callback for Object.some(), inside walk.
 const unused = Object.keys(en).filter(
   (key) => !used.has(key) && !dynamic.some((re) => re.test(key)),
 );

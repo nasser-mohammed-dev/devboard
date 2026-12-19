@@ -1,27 +1,31 @@
 {
-    "name": "devboard",
-    "version": "1.0.0",
-    "private": true,
-    "description": "DevBoard \u2014 a shop and an ERP dashboard (products, orders, users, projects, team) built with HTML, SCSS 7-1, Tailwind CSS, Bootstrap 5, plain OOP JavaScript and jQuery.",
-    "scripts": {
-        "build:scss": "sass src/scss/main.scss public/css/main.css --style=compressed --no-source-map",
-        "build:tw": "tailwindcss -i src/tailwind/input.css -o public/css/tailwind.css --minify",
-        "build": "npm run build:scss && npm run build:tw",
-        "watch:scss": "sass --watch src/scss/main.scss:public/css/main.css",
-        "serve": "npx http-server public -p 5173 -c-1",
-        "test:i18n": "node tests/i18n-coverage.mjs",
-        "test:e2e": "node tests/e2e.mjs",
-        "test": "npm run test:i18n && npm run test:e2e",
-        "shots": "node tools/screenshots.mjs"
-    },
-    "dependencies": {
-        "bootstrap": "^5.3.3",
-        "jquery": "^3.7.1"
-    },
-    "devDependencies": {
-        "@tailwindcss/cli": "^4.3.5",
-        "puppeteer-core": "^23.11.1",
-        "sass": "^1.83.0",
-        "tailwindcss": "^4.3.5"
-    }
+  "name": "devboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DevBoard — a shop and an ERP dashboard (products, orders, users, projects, team) built with HTML, SCSS 7-1, Tailwind CSS, Bootstrap 5, plain OOP JavaScript and jQuery.",
+  "scripts": {
+    "build:scss": "sass src/scss/main.scss public/css/main.css --style=compressed --no-source-map",
+    "build:tw": "tailwindcss -i src/tailwind/input.css -o public/css/tailwind.css --minify",
+    "build": "npm run build:scss && npm run build:tw",
+    "watch:scss": "sass --watch src/scss/main.scss:public/css/main.css",
+    "serve": "npx http-server public -p 5173 -c-1",
+    "test:i18n": "node tests/i18n-coverage.mjs",
+    "test:profile": "node tests/profile.mjs",
+    "test:images": "node tests/images.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test": "npm run test:i18n && npm run test:profile && npm run test:images && npm run test:e2e",
+    "docs": "node tools/docmap.mjs --write",
+    "docs:check": "node tools/docmap.mjs",
+    "shots": "node tools/screenshots.mjs"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "jquery": "^3.7.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "puppeteer-core": "^23.11.1",
+    "sass": "^1.83.0",
+    "tailwindcss": "^4.3.5"
+  }
 }
