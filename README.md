@@ -6,6 +6,7 @@ DevBoard is a working dashboard for a small business: it reads a live feed from 
 
 ![DevBoard dashboard](screenshots/01-dashboard.png)
 
+- **Live**: https://devboard-t3on.vercel.app/ — the deployed site.
 - **Open it**: double-click `public/index.html`, or run `npm install && npm run build && npm run serve` and open `http://localhost:5173`.
 - **Sign in**: create an account on `login.html` or `register.html`. There is no server, so the account is a salted SHA-256 hash in `localStorage`.
 - **Read the code**: [CODE-MAP.md](CODE-MAP.md) maps every file and every function to the line it is called from.
